@@ -1,0 +1,113 @@
+/* Button Component
+ * Usage: <button class="btn" data-variant="primary" data-size="md">Click me</button>
+ *
+ * Variants: primary (default), secondary, destructive, ghost, outline
+ * Sizes: sm, md (default), lg
+ * Modifiers: data-type="icon", data-loading="true", data-full-width="true"
+ */
+
+/* ==================== BASE ==================== */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap;
+  @apply rounded-lg font-medium transition-colors duration-150;
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  @apply disabled:opacity-50 disabled:pointer-events-none;
+  @apply cursor-pointer select-none;
+}
+
+.btn > svg,
+.btn > i {
+  @apply pointer-events-none shrink-0;
+}
+
+/* ==================== SIZES ==================== */
+.btn[data-size="sm"] {
+  @apply h-9 px-3 text-sm;
+}
+
+.btn[data-size="md"],
+.btn:not([data-size]) {
+  @apply h-10 px-4 text-sm;
+}
+
+.btn[data-size="lg"] {
+  @apply h-11 px-6 text-base;
+}
+
+/* Icon-only buttons */
+.btn[data-size="sm"][data-type="icon"] {
+  @apply w-9 h-9 p-0;
+}
+
+.btn[data-size="md"][data-type="icon"],
+.btn[data-type="icon"]:not([data-size]) {
+  @apply w-10 h-10 p-0;
+}
+
+.btn[data-size="lg"][data-type="icon"] {
+  @apply w-11 h-11 p-0;
+}
+
+/* Icon sizing */
+.btn[data-size="sm"] > svg,
+.btn[data-size="sm"] > i {
+  @apply w-4 h-4;
+}
+
+.btn[data-size="md"] > svg,
+.btn[data-size="md"] > i,
+.btn:not([data-size]) > svg,
+.btn:not([data-size]) > i {
+  @apply w-5 h-5;
+}
+
+.btn[data-size="lg"] > svg,
+.btn[data-size="lg"] > i {
+  @apply w-5 h-5;
+}
+
+/* ==================== VARIANTS ==================== */
+/* Primary (default) */
+.btn[data-variant="primary"],
+.btn:not([data-variant]) {
+  @apply bg-primary-600 text-white;
+  @apply hover:bg-primary-700 active:bg-primary-800;
+}
+
+/* Secondary */
+.btn[data-variant="secondary"] {
+  @apply border border-border bg-white text-neutral-700;
+  @apply hover:bg-neutral-50 active:bg-neutral-100;
+}
+
+/* Destructive */
+.btn[data-variant="destructive"] {
+  @apply bg-error-600 text-white;
+  @apply hover:bg-error-700 active:bg-error-800;
+}
+
+/* Ghost */
+.btn[data-variant="ghost"] {
+  @apply bg-transparent text-neutral-700;
+  @apply hover:bg-neutral-100 active:bg-neutral-200;
+}
+
+/* Outline */
+.btn[data-variant="outline"] {
+  @apply border border-primary-600 bg-transparent text-primary-600;
+  @apply hover:bg-primary-50 active:bg-primary-100;
+}
+
+/* ==================== STATES ==================== */
+.btn[data-loading="true"] {
+  @apply cursor-wait opacity-70;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  @apply cursor-not-allowed;
+}
+
+.btn[data-full-width="true"] {
+  @apply w-full;
+}

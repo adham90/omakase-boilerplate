@@ -1,0 +1,44 @@
+/* Flash Message Component
+ * Usage:
+ *   <div class="flash" data-variant="notice">
+ *     <p>Your changes have been saved.</p>
+ *     <button class="flash-dismiss" data-action="click->flash#dismiss">&times;</button>
+ *   </div>
+ *
+ * Variants: notice (default), alert, success, error
+ */
+
+/* ==================== BASE ==================== */
+.flash {
+  @apply flex items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm;
+}
+
+/* ==================== VARIANTS ==================== */
+/* Notice (default) — informational */
+.flash[data-variant="notice"],
+.flash:not([data-variant]) {
+  @apply bg-primary-50 text-primary-800 border border-primary-200;
+}
+
+/* Alert — warning */
+.flash[data-variant="alert"] {
+  @apply bg-warning-50 text-warning-800 border border-warning-200;
+}
+
+/* Success */
+.flash[data-variant="success"] {
+  @apply bg-success-50 text-success-800 border border-success-200;
+}
+
+/* Error */
+.flash[data-variant="error"] {
+  @apply bg-error-50 text-error-800 border border-error-200;
+}
+
+/* ==================== DISMISS BUTTON ==================== */
+.flash-dismiss {
+  @apply shrink-0 rounded-md p-1 opacity-70 transition-opacity;
+  @apply hover:opacity-100;
+  @apply focus:outline-none focus:ring-2 focus:ring-ring;
+  @apply cursor-pointer;
+}

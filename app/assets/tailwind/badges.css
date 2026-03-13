@@ -1,0 +1,49 @@
+/* Badge Component
+ * Usage: <span class="badge" data-variant="success">Active</span>
+ *
+ * Variants: default, success, warning, error, info
+ * Sizes: sm, md (default)
+ */
+
+/* ==================== BASE ==================== */
+.badge {
+  @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full font-medium;
+  @apply select-none;
+}
+
+/* ==================== SIZES ==================== */
+.badge[data-size="sm"] {
+  @apply px-2 py-0.5 text-xs;
+}
+
+.badge[data-size="md"],
+.badge:not([data-size]) {
+  @apply px-2.5 py-0.5 text-xs;
+}
+
+/* ==================== VARIANTS ==================== */
+/* Default */
+.badge[data-variant="default"],
+.badge:not([data-variant]) {
+  @apply bg-neutral-100 text-neutral-700;
+}
+
+/* Success */
+.badge[data-variant="success"] {
+  @apply bg-success-100 text-success-700;
+}
+
+/* Warning */
+.badge[data-variant="warning"] {
+  @apply bg-warning-100 text-warning-700;
+}
+
+/* Error */
+.badge[data-variant="error"] {
+  @apply bg-error-100 text-error-700;
+}
+
+/* Info */
+.badge[data-variant="info"] {
+  @apply bg-primary-100 text-primary-700;
+}

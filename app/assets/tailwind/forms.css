@@ -1,0 +1,93 @@
+/* Form Component
+ * Usage:
+ *   <form class="form">
+ *     <div class="form-group">
+ *       <label class="label" for="email">Email <span class="required">*</span></label>
+ *       <input class="input" type="email" id="email" />
+ *       <p class="hint">We'll never share your email.</p>
+ *       <p class="form-error">Email is required.</p>
+ *     </div>
+ *   </form>
+ */
+
+/* ==================== LAYOUT ==================== */
+.form {
+  @apply flex flex-col gap-6;
+}
+
+.form-group {
+  @apply flex flex-col gap-1.5;
+}
+
+/* ==================== LABELS ==================== */
+.label {
+  @apply text-sm font-medium text-foreground;
+}
+
+.required {
+  @apply text-error-500 ml-0.5;
+}
+
+.hint {
+  @apply text-xs text-muted-foreground;
+}
+
+.form-error {
+  @apply text-xs text-error-600;
+}
+
+/* ==================== INPUTS ==================== */
+.input,
+.select,
+.textarea {
+  @apply w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-foreground;
+  @apply placeholder:text-muted-foreground;
+  @apply transition-colors duration-150;
+  @apply focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary-500;
+  @apply disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-neutral-50;
+}
+
+.input,
+.select {
+  @apply h-10;
+}
+
+.textarea {
+  @apply min-h-20 resize-y;
+}
+
+.select {
+  @apply appearance-none bg-[url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%20fill%3D%22%236b7280%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M5.23%207.21a.75.75%200%20011.06.02L10%2011.168l3.71-3.938a.75.75%200%20111.08%201.04l-4.25%204.5a.75.75%200%2001-1.08%200l-4.25-4.5a.75.75%200%2001.02-1.06z%22%20clip-rule%3D%22evenodd%22%2F%3E%3C%2Fsvg%3E')] bg-[length:1.25rem] bg-[position:right_0.5rem_center] bg-no-repeat pr-9;
+}
+
+/* Error state */
+.input[aria-invalid="true"],
+.select[aria-invalid="true"],
+.textarea[aria-invalid="true"],
+.input.error,
+.select.error,
+.textarea.error {
+  @apply border-error-500 focus:ring-error-500 focus:border-error-500;
+}
+
+/* ==================== CHECKBOX & RADIO ==================== */
+.checkbox,
+.radio {
+  @apply h-4 w-4 rounded border-border text-primary-600;
+  @apply focus:ring-2 focus:ring-ring focus:ring-offset-2;
+  @apply disabled:cursor-not-allowed disabled:opacity-50;
+  @apply cursor-pointer;
+}
+
+.radio {
+  @apply rounded-full;
+}
+
+/* Inline label + checkbox/radio wrapper */
+.check-group {
+  @apply flex items-center gap-2;
+}
+
+.check-group .label {
+  @apply font-normal cursor-pointer;
+}
